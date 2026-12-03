@@ -1,0 +1,156 @@
+{
+  "_catatan": "Informasi tambahan dari sumber publik (bukan hasil survei). Setiap entri dicocokkan ke objek lewat 'nomor' (kolom No) atau 'nama'. 'foto' berisi nama berkas di public/images/objek/ atau URL https penuh. Isi 'kredit_foto' dengan pemilik foto. Entri dengan latar_belakang kosong ('') belum diisi dan akan tampil sebagai 'belum tersedia'. Isi sumber dengan format {\"judul\": \"...\", \"url\": \"https://...\"}.",
+  "objek": [
+    {
+      "nomor": "1",
+      "nama": "Benteng Nieuw Victoria",
+      "latar_belakang": "Benteng tertua di Kota Ambon yang awalnya dibangun oleh Portugis pada tahun 1575 dengan nama Nossa Senhora da Annunciada untuk mengamankan jalur perdagangan rempah. Pada tahun 1605, Belanda (VOC) merebut benteng ini dan mengubah namanya menjadi Victoria, lalu menjadi Nieuw Victoria setelah direnovasi pascagempa besar tahun 1754. Benteng ini merupakan lokasi eksekusi mati pahlawan nasional Kapitan Pattimura pada tahun 1817.",
+      "sumber": [
+        {
+          "judul": "ANTARA: Festival Victoria dan sejarah benteng",
+          "url": "https://ambon.antaranews.com/berita/191931/bpk-xx-maluku-festival-victoria-memantik-kepedulian-keragaman-cagar-budaya"
+        },
+        {
+          "judul": "ANTARA: Benteng Nieuw Victoria sebagai cagar budaya nasional",
+          "url": "https://ambon.antaranews.com/berita/146145/bpk-wilayah-xx-dukung-benteng-niew-victoria-ambon-jadi-objek-wisata-begini-penjelasannya"
+        },
+        {
+          "judul": "ANTARA: Benteng masih menjadi markas aktif militer",
+          "url": "https://ambon.antaranews.com/berita/113941/arkeolog-benteng-nieuw-victoria-ambon-cocok-jadi-open-air-museum"
+        },
+        {
+          "judul": "BPK Wilayah XX: Sejarah Benteng Duurstede (hukuman gantung 1817)",
+          "url": "https://kebudayaan.kemdikbud.go.id/bpkw20/?p=3759"
+        }
+      ],
+      "foto": "victoria.jpeg",
+      "kredit_foto": "Nama : Octavina Oitonam"
+    },
+    {
+      "nomor": "2",
+      "nama": "Monumen Gong Perdamaian Dunia (World Peace Gong)",
+      "latar_belakang": "Gong Perdamaian Dunia pertama kali dibunyikan pada 31 Desember 2002 di Bali, lalu dibawa keliling dunia dan singgah di 34 negara sebelum tiba di Maluku. Monumennya di Ambon diresmikan Presiden Susilo Bambang Yudhoyono pada 25 November 2009, bertepatan dengan peringatan Hari Perdamaian Dunia.\n\nMonumen ini menjadi simbol perdamaian dan persaudaraan, terutama bagi masyarakat Ambon yang pernah mengalami konflik kemanusiaan. Menurut situs Indonesia.Travel, gongnya dibuat oleh seniman dari Jepara, Jawa Tengah.",
+      "sumber": [
+        {
+          "judul": "Sekretariat Negara: Presiden hadiri peringatan Hari Perdamaian Dunia",
+          "url": "https://setneg.go.id/baca/index/presiden_hadiri_peringatan_hari_perdamaian_dunia"
+        },
+        {
+          "judul": "Indonesia.Travel: Monumen Gong Perdamaian Dunia",
+          "url": "https://www.indonesia.travel/id/id/destination/maluku-papua/maluku/monumen-gong-perdamaian-dunia"
+        }
+      ],
+      "foto": "peacegong.jpeg",
+      "kredit_foto": "Nama : Khayra Yusuf"
+    },
+    {
+      "nomor": "3",
+      "nama": "Patung Pattimura",
+      "latar_belakang": "Bangunan bersejarah merupakan salah satu peninggalan yang memiliki nilai sejarah dan budaya serta perlu dijaga kelestariannya. Keberadaan bangunan bersejarah dapat menjadi sumber pengetahuan bagi masyarakat, khususnya generasi muda, untuk mengenal tokoh dan peristiwa penting di masa lalu. Oleh karena itu, pemetaan perlu dilakukan agar lokasi dan informasi mengenai objek bersejarah dapat diketahui dan didokumentasikan dengan baik.\nSalah satu objek bersejarah di Kota Ambon adalah Monumen Patung dr. Johannes Leimena yang terletak di kawasan Poka, Kecamatan Teluk Ambon. Monumen ini dibangun sebagai bentuk penghormatan terhadap dr. Johannes Leimena, tokoh nasional asal Maluku yang berjasa dalam bidang kesehatan, pendidikan, dan pemerintahan. Patung ini mulai dibangun pada 19 Agustus 2011 dan diresmikan pada 9 Juni 2012.\nBerdasarkan hasil survei lapangan pada 18 November 2026, kondisi patung, taman, dan prasasti masih terlihat kokoh dan terawat. Monumen ini memiliki keunikan berupa patung perunggu setinggi lima meter yang menggambarkan dr. Johannes Leimena sedang memegang buku. Namun, lokasi yang berada di tengah bundaran lalu lintas belum dilengkapi area parkir resmi dan jalur penyeberangan khusus bagi pengunjung.\nMelalui kegiatan pemetaan ini, informasi mengenai lokasi, sejarah, kondisi fisik, dan aksesibilitas Monumen Patung dr. Johannes Leimena diharapkan dapat terdokumentasi dengan baik. Dengan demikian, masyarakat dapat lebih mengenal nilai sejarah dan budaya yang dimiliki oleh monumen tersebut.",
+      "sumber": [],
+      "foto": "pattimura.jpeg",
+      "kredit_foto": "Nama : Khayra Yusuf"
+    },
+    {
+      "nomor": "4",
+      "nama": "Tugu Doolan",
+      "latar_belakang": "Berlokasi di kawasan Kudamati, tugu ini dibangun oleh Pemerintah Australia pada tahun 1967 untuk mengenang keberanian Bill Doolan, seorang prajurit sukarelawan Australia pada Perang Dunia II. Pada Februari 1942, ia bertahan sendirian menghadang tentara Jepang demi melindungi rekan-rekannya yang mundur, hingga akhirnya gugur dan dimakamkan secara diam-diam oleh warga setempat di bawah pohon gandaria di lokasi tugu tersebut.",
+      "sumber": [],
+      "foto": "tugudolan.jpeg",
+      "kredit_foto": "Nama : Octavina Oitonam"
+    },
+    {
+      "nomor": "5",
+      "nama": "Benteng Middelburg",
+      "latar_belakang": "Benteng Middelburg merupakan salah satu peninggalan sejarah kolonial yang terletak di Negeri Passo, Kecamatan Teluk Ambon Baguala, Kota Ambon, Provinsi Maluku. Benteng ini dikenal juga dengan nama Blokhuis Middelburg dan berada di kawasan permukiman masyarakat setempat.\n Benteng Middelburg mulai dibangun pada tahun 1626 sebagai bangunan pertahanan Belanda di kawasan Teluk Baguala. Bangunan awalnya mengalami kerusakan akibat gempa bumi pada tahun 1644 dan 1674, kemudian dibangun kembali pada tahun 1686–1688 di atas fondasi sebelumnya. Benteng ini digunakan sebagai tempat pertahanan dan pengawasan lalu lintas laut, serta memiliki fungsi sebagai tempat penarikan pajak dari hasil perkebunan, perdagangan, dan penangkapan ikan.\n Saat ini, Benteng Middelburg sudah tidak dihuni dan mengalami kerusakan berat. Sisa bangunan yang masih terlihat berupa bagian dinding dan fondasi benteng yang berada di tengah permukiman penduduk. Meskipun kondisinya telah rusak, benteng ini tetap memiliki nilai sejarah sebagai bukti keberadaan dan aktivitas kolonial di wilayah Ambon, khususnya di Negeri Passo.",
+      "sumber": [
+        {
+          "judul": "Atlas of Mutual Heritage: Fort Middelburg (Ambon)",
+          "url": "https://atlasofmutualheritage.nl/en/id/6894"
+        }
+      ],
+      "foto": "middleburg.jpeg",
+      "kredit_foto": "Nama : Octavina Oitonam"
+    },
+    {
+      "nomor": "6",
+      "nama": "Taman Budaya Provinsi Maluku",
+      "latar_belakang": "Terletak di kawasan Karang Panjang, tempat ini didirikan sebagai pusat pelestarian, pengembangan, dan pementasan seni serta warisan budaya lokal Maluku. Taman ini menjadi wadah edukasi generasi muda dan ruang pameran bagi para seniman, musisi, serta penari tradisional di Ambon.",
+      "sumber": [],
+      "foto": "budaya.jpeg",
+      "kredit_foto": "nama : Fikar"
+    },
+    {
+      "nomor": "7",
+      "nama": "Patung Santo Fransiskus Xaverius",
+      "latar_belakang": "Patung Santo Fransiskus Xaverius merupakan monumen yang terletak di Desa Hative Besar, Kecamatan Teluk Ambon Baguala, Kota Ambon, Provinsi Maluku. Patung ini dibangun untuk mengenang kedatangan dan karya misi Santo Fransiskus Xaverius di wilayah Maluku pada abad ke-16.\nSanto Fransiskus Xaverius merupakan seorang misionaris Yesuit yang tiba di Ambon pada tanggal 14 Februari 1546. Kedatangannya menjadi bagian penting dari sejarah penyebaran agama Katolik di Maluku. Ia memulai karya misi penginjilan di wilayah tersebut dan kemudian melanjutkan perjalanannya ke beberapa daerah lain, seperti Ternate, Halmahera, dan Morotai.\nMonumen Patung Santo Fransiskus Xaverius di Hative Besar diresmikan dan diberkati pada tanggal 1 Oktober 2014 oleh Duta Besar Takhta Suci Vatikan untuk Indonesia, Uskup Agung Antonio Guido Filipazzi. Patung tersebut memiliki tinggi sekitar enam meter dan didirikan di kawasan Teluk Ambon yang diyakini sebagai tempat kedatangan Santo Fransiskus Xaverius ketika pertama kali menginjakkan kaki di Ambon.\nSelain sebagai monumen sejarah keagamaan, patung ini juga memiliki makna sebagai simbol perdamaian, persaudaraan, dan kerukunan antarumat beragama di Maluku. Pendirian monumen tersebut menjadi pengingat bahwa nilai-nilai toleransi dan kehidupan berdampingan secara damai merupakan bagian penting dari kehidupan masyarakat Ambon. Saat ini, Patung Santo Fransiskus Xaverius dikenal sebagai salah satu objek wisata rohani dan budaya di Kota Ambon.",
+      "sumber": [],
+      "foto": "patung fran.jpeg",
+      "kredit_foto": "Nama : Abram Muskita"
+    },
+    {
+      "nomor": "8",
+      "nama": "Rumah Baileo (Kakihang) Negeri Laha",
+      "latar_belakang": "Negeri Laha memiliki rumah adat yang dikenal dengan nama Kakihang, yang terletak di Negeri Laha, Kecamatan Teluk Ambon, Kota Ambon, Maluku. Dalam bahasa Laha, rumah tua adat disebut Kakihang, sedangkan rumah tua milik setiap soa disebut Rumah Tau. Kakihang merupakan bagian penting dari kehidupan adat masyarakat Negeri Laha dan berfungsi sebagai tempat perundingan adat serta pelantikan Raja Laha. \nKakihang Laha telah mengalami berbagai perbaikan akibat kerusakan yang terjadi pada bangunan tersebut. Setelah melalui proses perbaikan dan pembangunan kembali, Kakihang Laha diresmikan pada tanggal 29 September 2007. Peresmian tersebut menjadi bagian dari upaya masyarakat Negeri Laha untuk mempertahankan rumah adat yang memiliki nilai sejarah dan budaya bagi kehidupan masyarakat setempat. ",
+      "sumber": [],
+      "foto": "baileo.jpeg",
+      "kredit_foto": "Nama : Khayra Yusuf"
+    },
+    {
+      "nomor": "9",
+      "nama": "Taman Makam Pahlawan (TMP) Kapahaha",
+      "latar_belakang": "Kompleks pemakaman pahlawan nasional di kawasan Tantui yang dinamai dari Benteng Kapahaha, situs pertahanan legendaris Kapitan Telukabessy saat melawan VOC pada abad ke-17. Kawasan ini juga berdekatan dengan kompleks pemakaman bersejarah tentara Sekutu (ANZAC / Commonwealth War Cemetery) yang gugur di Maluku pada Perang Dunia II.",
+      "sumber": [],
+      "foto": "makam.jpeg",
+      "kredit_foto": "Nama : Khayra Yusuf"
+    },
+    {
+      "nomor": "10",
+      "nama": "Tugu Trikora",
+      "latar_belakang": "Dibangun di persimpangan jalan utama pusat kota pada era 1980-an untuk memperingati operasi Tiga Komando Rakyat (Trikora) yang dicetuskan Presiden Soekarno pada 19 Desember 1961. Monumen ini menjadi simbol semangat persatuan dan peran strategis wilayah Maluku sebagai basis operasi pembebasan Irian Barat dari tangan Belanda.",
+      "sumber": [],
+      "foto": "trikora.jpeg",
+      "kredit_foto": "Nama : Khayra Yusuf"
+    },
+    {
+      "nomor": "11",
+      "nama": "Kawasan Museum Siwalima",
+      "latar_belakang": "Didirikan pada 8 November 1973 di atas bukit Taman Makmur yang menghadap Teluk Ambon untuk menyimpan benda-benda bersejarah dan budaya Maluku. Nama Siwalima berasal dari penggabungan dua kelompok persekutuan adat dan kerajaan di Maluku, yakni Ulisiwa (persekutuan sembilan) dan Patalima (persekutuan lima).",
+      "sumber": [],
+      "foto": "siwalima.jpeg",
+      "kredit_foto": "Nama : Khayra Yusuf"
+    },
+    {
+      "nomor": "12",
+      "nama": "Goa Santa Maria",
+      "latar_belakang": "Kawasan wisata rohani milik Keuskupan Amboina di Desa Airlouw yang awalnya merupakan lahan batu karang tandus sebelum ditata oleh pastor dan umat setempat menjadi taman doa yang asri. Pada Oktober 2026, kawasan ini juga diberkati dengan ikon baru berupa arca Bunda Maria berbusana khas Ambon sebagai simbol perjumpaan iman dengan budaya lokal Maluku.",
+      "sumber": [],
+      "foto": "santamaria.jpeg",
+      "kredit_foto": "Nama : Sarlency"
+    },
+    {
+      "nomor": "13",
+      "nama": "Pintu Kota",
+      "latar_belakang": "Destinasi wisata bahari di Dusun Airlouw yang terkenal dengan formasi tebing karang raksasa berlubang alami menyerupai pintu gerbang yang menghadap langsung ke Laut Banda. Secara geologis lubang tersebut terbentuk akibat terjangan ombak laut selama ratusan tahun, sementara dalam cerita rakyat setempat dikisahkan berasal dari pintu rumah seorang lurah yang ditendang hingga menabrak karang.",
+      "sumber": [],
+      "foto": "pintukota.jpeg",
+      "kredit_foto": "Nama : Khayra Yusuf"
+    },
+    {
+      "nomor": "14",
+      "nama": "Pura Siwa Stana Giri (Hindu Center Ambon)",
+      "latar_belakang": "Tempat peribadatan umat Hindu yang berlokasi di kawasan Taman Makmur (bersebelahan dengan kompleks Museum Siwalima) dan menjadi simbol kerukunan antarumat beragama di Ambon. Bangunan pura ini sempat mengalami renovasi besar pascagempa Ambon sebelum diresmikan kembali pada Februari 2023.",
+      "sumber": [],
+      "foto": "purahindu.jpeg",
+      "kredit_foto": "Nama : Khayra Yusuf"
+    },
+    {
+      "nomor": "15",
+      "nama": "Monumen Martha Christina Tiahahu",
+      "latar_belakang": "Kota Ambon memiliki monumen bersejarah berupa Patung Martha Christina Tiahahu yang terletak di kawasan Karang Panjang, Kota Ambon, Maluku. Patung ini didirikan untuk mengenang perjuangan Martha Christina Tiahahu, seorang pahlawan nasional perempuan asal Maluku yang ikut berjuang melawan penjajahan Belanda dalam Perang Pattimura tahun 1817. Martha lahir pada 4 Januari 1800 di Negeri Abubu, Pulau Nusalaut, dan merupakan putri dari Kapitan Paulus Tiahahu. \nPada usia 17 tahun, Martha turut berjuang bersama ayahnya dan para pejuang Maluku dalam perlawanan terhadap Belanda. Setelah tertangkap, ia dibawa menggunakan kapal Eversten untuk diasingkan ke Pulau Jawa. Namun, dalam perjalanan tersebut kondisi kesehatannya memburuk hingga akhirnya meninggal pada 2 Januari 1818 di sekitar Laut Banda. Atas keberanian dan pengorbanannya, Martha Christina Tiahahu ditetapkan sebagai Pahlawan Nasional melalui Surat Keputusan Presiden Republik Indonesia Nomor 012/TK/Tahun 1969 tanggal 20 Mei 1969. \nUntuk mengenang jasa dan perjuangannya, patung perunggu Martha Christina Tiahahu didirikan di kawasan Karang Panjang dan diresmikan pada 2 Januari 1977. Monumen ini menjadi salah satu peninggalan sejarah yang menggambarkan semangat perjuangan rakyat Maluku dalam mempertahankan tanah air. ",
+      "sumber": [],
+      "foto": "marthacristina.jpeg",
+      "kredit_foto": "Nama : Devi"
+    }
+  ]
+}

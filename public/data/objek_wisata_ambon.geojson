@@ -1,0 +1,261 @@
+{
+  "type": "FeatureCollection",
+  "name": "objek_wisata_ambon",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "1",
+        "Nama Tempat": "Benteng Nieuw Victoria",
+        "Alamat": "Kawasan Sirimau, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "18/11/2026",
+        "Waktu": "15:42:23"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.182448,
+          -3.692819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "2",
+        "Nama Tempat": "Monumen Gong Perdamaian Dunia (World Peace Gong)",
+        "Alamat": "Kawasan Sirimau, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "18/11/2026",
+        "Waktu": "12:49:30"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.181406,
+          -3.693327
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "3",
+        "Nama Tempat": "Patung Pattimura",
+        "Alamat": "Kawasan Sirimau, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "18/11/2026",
+        "Waktu": "12:23:06"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.183065,
+          -3.693228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "4",
+        "Nama Tempat": "Tugu Doolan",
+        "Alamat": "Kawasan Sirimau, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "18/11/2026",
+        "Waktu": "12:11:02"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.173996,
+          -3.707095
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "5",
+        "Nama Tempat": "Benteng Medelburg",
+        "Alamat": "Ambon, Maluku, Indonesia",
+        "Tanggal": "17/11/2026",
+        "Waktu": "13:23:05"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.253899,
+          -3.631029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "6",
+        "Nama Tempat": "Taman Budaya Provinsi Maluku",
+        "Alamat": "Jalan Christina Martha Tiahahu, Kecamatan Sirimau, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "18/11/2026",
+        "Waktu": "09:51:00"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.197648,
+          -3.689502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "7",
+        "Nama Tempat": "Patung Santo Fransiskus Xaverius",
+        "Alamat": "Teluk Ambon, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "17/11/2026",
+        "Waktu": "14:08:15"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.153141,
+          -3.666859
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "8",
+        "Nama Tempat": "Rumah Baileo (Kakihang) Negeri Laha",
+        "Alamat": "Teluk Ambon, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "17/11/2026",
+        "Waktu": "18:10:52"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.101811,
+          -3.708222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "9",
+        "Nama Tempat": "Taman Makam Pahlawan (TMP) Kapahaha",
+        "Alamat": "Jalan Sultan Hasanudin, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "17/11/2026",
+        "Waktu": "11:40:16"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.190272,
+          -3.67497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "10",
+        "Nama Tempat": "Tugu Trikora",
+        "Alamat": "Jalan Dokter Soetomo, Ambon, Maluku, Indonesia",
+        "Tanggal": "17/11/2026",
+        "Waktu": "12:03:12"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.180073,
+          -3.698544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "11",
+        "Nama Tempat": "Kawasan Museum Siwalima",
+        "Alamat": "Kelurahan Nusaniwe, Kecamatan Nusaniwe, Kota Ambon, Maluku",
+        "Tanggal": "17/11/2026",
+        "Waktu": "12:27:26"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.15302,
+          -3.713361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "12",
+        "Nama Tempat": "Goa Santa Maria",
+        "Alamat": "Airlouw, Kecamatan Nusaniwe, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "17/11/2026",
+        "Waktu": "13:02:39"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.128317,
+          -3.767504
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "13",
+        "Nama Tempat": "Pintu Kota",
+        "Alamat": "Dusun Airlouw, Kecamatan Nusaniwe, Kota Ambon, Maluku, Indonesia",
+        "Tanggal": "17/11/2026",
+        "Waktu": "13:29:23"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.152054,
+          -3.770236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "14",
+        "Nama Tempat": "Pura Siwa Stana Giri (Hindu Center Ambon)",
+        "Alamat": "Jl. Dr. Malioholo, Taman Makmur, Kelurahan Nusaniwe, Kecamatan Nusaniwe, Kota Ambon, Maluku",
+        "Tanggal": "17/11/2026",
+        "Waktu": "12:29:03"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.153397,
+          -3.713418
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "No": "15",
+        "Nama Tempat": "Monumen Martha Christina Tiahahu",
+        "Alamat": "Jalan Christina Martha Tiahahu, Karang Panjang, Kecamatan Sirimau, Kota Ambon, Maluku",
+        "Tanggal": "17/11/2026",
+        "Waktu": "18:20:46"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.192266,
+          -3.68713
+        ]
+      }
+    }
+  ]
+}

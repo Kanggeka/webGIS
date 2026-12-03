@@ -1,0 +1,71 @@
+/* Pembuatan peta Leaflet: peta dasar, kontrol, dan ikon. Memakai objek global L. */
+
+export function buatPeta(elemen, cfg) {
+    const peta = L.map(elemen, {
+        zoomControl: false,
+        center: cfg.peta.pusat,
+        zoom: cfg.peta.zoom,
+        minZoom: cfg.peta.zoom_min,
+        maxZoom: cfg.peta.zoom_maks,
+    });
+
+    const dasar = {
+        'Peta jalan (OpenStreetMap)': L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }),
+        'Peta terang (Esri)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 16,
+            attribution: 'Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors',
+        }),
+        'Citra satelit (Esri)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 19,
+            attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics',
+        }),
+    };
+    dasar['Peta jalan (OpenStreetMap)'].addTo(peta);
+
+    L.control.zoom({ position: 'topright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(peta);
+    L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 110 }).addTo(peta);
+
+    peta.createPane('batas');
+    peta.getPane('batas').style.zIndex = 350;
+
+    return { peta, dasar };
+}
+
+/** Tombol kecil di kontrol peta (tampilan awal, lokasi saya). */
+export function tombolKontrol({ judul, ikon, aksi }) {
+    const Kontrol = L.Control.extend({
+        options: { position: 'topright' },
+        onAdd() {
+            const wadah = L.DomUtil.create('div', 'leaflet-bar kontrol-tombol');
+            const a = L.DomUtil.create('a', '', wadah);
+            a.href = '#';
+            a.role = 'button';
+            a.title = judul;
+            a.setAttribute('aria-label', judul);
+            a.innerHTML = ikon;
+            L.DomEvent.disableClickPropagation(wadah);
+            L.DomEvent.on(a, 'click', (e) => { L.DomEvent.preventDefault(e); aksi(); });
+            return wadah;
+        },
+    });
+    return new Kontrol();
+}
+
+export const IKON_RUMAH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
+export const IKON_LOKASI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>';
+
+export function ikonPenanda(warna, aktif = false) {
+    const svg = `<svg viewBox="0 0 28 38" width="28" height="38" aria-hidden="true">
+        <path d="M14 1C7 1 1.5 6.4 1.5 13.2 1.5 22.5 14 37 14 37s12.5-14.5 12.5-23.8C26.5 6.4 21 1 14 1z" fill="${warna}" stroke="#fff" stroke-width="2"/>
+        <circle cx="14" cy="13.5" r="4.6" fill="#fff"/></svg>`;
+    return L.divIcon({
+        className: 'penanda' + (aktif ? ' penanda-aktif' : ''),
+        html: svg,
+        iconSize: [28, 38],
+        iconAnchor: [14, 37],
+        tooltipAnchor: [0, -32],
+    });
+}
