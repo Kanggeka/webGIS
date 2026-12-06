@@ -1,5 +1,6 @@
 /* Fungsi penyajian (DOM). Semua teks pengguna melewati esc() untuk mencegah XSS dari atribut GeoJSON. */
 import { esc, adaIsi } from './utils.js';
+import { svgSimbol } from './simbol.js';
 
 const TAK_ADA = '<span class="kosong">Belum tersedia</span>';
 
@@ -40,9 +41,9 @@ export function renderDaftar(ul, rekaman, terpilihId) {
     ul.innerHTML = rekaman.map((r) => `
         <li>
             <button type="button" class="item${r.id === terpilihId ? ' item-aktif' : ''}" data-id="${esc(r.id)}">
-                <span class="titik" style="background:${esc(r.warna)}"></span>
+                <span class="simbol-item">${svgSimbol(r.bentuk, r.warna, 24)}</span>
                 <span class="item-teks">
-                    <strong>${esc(r.nama)}</strong>
+                    <strong>${esc(adaIsi(r.nomor) ? `${r.nomor}. ` : '')}${esc(r.nama)}</strong>
                     <small>${esc(r.kategori || r.kecamatan)}</small>
                 </span>
             </button>
@@ -53,7 +54,7 @@ export function renderLegenda(ul, judulEl, judul, grup) {
     judulEl.textContent = judul;
     ul.innerHTML = grup.map((g) => `
         <li>
-            <svg class="lg-pin" viewBox="0 0 28 38" aria-hidden="true"><path d="M14 1C7 1 1.5 6.4 1.5 13.2 1.5 22.5 14 37 14 37s12.5-14.5 12.5-23.8C26.5 6.4 21 1 14 1z" fill="${esc(g.warna)}" stroke="#fff" stroke-width="2"/><circle cx="14" cy="13.5" r="4.6" fill="#fff"/></svg>
+            <span class="lg-simbol">${svgSimbol(g.bentuk, g.warna, 22)}</span>
             <span class="lg-nama">${esc(g.nama)}</span>
             <span class="lg-jml">${g.tampil}/${g.total}</span>
         </li>`).join('');
@@ -110,7 +111,7 @@ export function renderDetail(wadah, r, kolom) {
     wadah.innerHTML = `
         ${foto}
         <header class="detail-kepala">
-            <span class="titik titik-besar" style="background:${esc(r.warna)}"></span>
+            <span class="simbol-kepala">${svgSimbol(r.bentuk, r.warna, 28)}</span>
             <div>
                 <h2 id="detail-judul">${esc(r.nama)}</h2>
                 ${adaIsi(r.nomor) ? `<p class="detail-sub">Objek nomor ${esc(r.nomor)}</p>` : ''}

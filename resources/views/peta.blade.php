@@ -21,14 +21,11 @@
             </div>
 
             <div class="filter-baris">
+                <label id="blok-kategori" hidden>Jenis objek
+                    <select id="filter-kategori"><option value="">Semua jenis objek</option></select>
+                </label>
                 <label>Kecamatan
                     <select id="filter-kecamatan"><option value="">Semua kecamatan</option></select>
-                </label>
-                <label id="blok-kategori" hidden>Kategori
-                    <select id="filter-kategori"><option value="">Semua kategori</option></select>
-                </label>
-                <label>Tanggal survei
-                    <select id="filter-tanggal"><option value="">Semua tanggal</option></select>
                 </label>
             </div>
 
@@ -51,10 +48,11 @@
             <summary>Legenda</summary>
             <p id="legenda-judul" class="legenda-judul"></p>
             <ul id="legenda-daftar" class="legenda-daftar"></ul>
-            <p class="legenda-baris">
-                <span class="lg-poligon" aria-hidden="true"></span> Batas kecamatan (GADM level 3)
-            </p>
-            <p class="legenda-baris legenda-catatan">Angka di kanan: objek tampil/total.</p>
+            <div id="legenda-blok-kec">
+                <p class="legenda-judul">Warna latar: kecamatan (batas GADM level 3)</p>
+                <ul id="legenda-kecamatan" class="legenda-daftar"></ul>
+            </div>
+            <p class="legenda-baris legenda-catatan">Angka di kanan: objek tampil/total. Nomor di samping penanda adalah nomor objek.</p>
         </details>
 
         <article id="detail" class="detail" aria-labelledby="detail-judul" hidden></article>

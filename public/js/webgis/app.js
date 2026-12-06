@@ -18,7 +18,8 @@ export async function mulaiPeta(cfg) {
     const el = {
         peta: $('peta'), muat: $('memuat'), pesan: $('pesan-data'), daftar: $('daftar-objek'),
         cari: $('cari'), fKec: $('filter-kecamatan'), fKat: $('filter-kategori'), blokKat: $('blok-kategori'),
-        fTgl: $('filter-tanggal'), hasil: $('hasil-teks'), reset: $('atur-ulang'), detail: $('detail'),
+        hasil: $('hasil-teks'), reset: $('atur-ulang'), detail: $('detail'),
+        legKec: $('legenda-kecamatan'), legBlokKec: $('legenda-blok-kec'),
         legUl: $('legenda-daftar'), legJudul: $('legenda-judul'), legDetails: $('legenda-isi'),
         badge: $('badge-jumlah'), toast: $('toast'),
     };
@@ -26,11 +27,16 @@ export async function mulaiPeta(cfg) {
     const { peta, dasar } = buatPeta(el.peta, cfg);
     const kelompokBatas = L.featureGroup();
     const kelompokObjek = L.featureGroup().addTo(peta);
+    // Urut menurut nomor objek (seperti tabel pada peta QGIS); jika tidak numerik, menurut nama.
+    const urutan = (a, b) => {
+        const x = Number(a.nomor), y = Number(b.nomor);
+        return Number.isFinite(x) && Number.isFinite(y) && x !== y ? x - y : a.nama.localeCompare(b.nama, 'id');
+    };
     const seluler = () => window.matchMedia('(max-width: 899px)').matches;
 
     const state = {
         batas: [], rekaman: [], kolom: {}, grupBidang: 'kecamatan', grup: [],
-        filter: { cari: '', kecamatan: '', kategori: '', tanggal: '' }, terpilih: null,
+        filter: { cari: '', kecamatan: '', kategori: '' }, terpilih: null,
     };
     const galat = [];
     const catatan = [];
@@ -64,8 +70,11 @@ export async function mulaiPeta(cfg) {
         data.features.forEach((f) => {
             const { nilai } = petakanBidang(f.properties, cfg.bidangBatas);
             const nama = formatNamaGadm(nilai.kecamatan) || 'Tanpa nama';
-            state.batas.push({ nama, kunci: kunciNama(nama), feature: f, nilai, layer: null });
+            state.batas.push({ nama, kunci: kunciNama(nama), feature: f, nilai, layer: null, warna: null });
         });
+        // Warna latar kecamatan: palet tersendiri, berurutan menurut nama agar stabil.
+        [...state.batas].sort((a, b) => a.nama.localeCompare(b.nama, 'id'))
+            .forEach((b, i) => { b.warna = cfg.warnaKecamatan[i % cfg.warnaKecamatan.length]; });
     }
 
     /* ---------- 3. Objek survei ---------- */
@@ -126,42 +135,49 @@ export async function mulaiPeta(cfg) {
             catatan.push('Kolom nama objek tidak ditemukan, sehingga objek diberi nama "Objek 1", "Objek 2", dst. '
                 + 'Tambahkan nama kolom Anda ke bidang_objek.nama di config/webgis.php.');
         }
-        const nLuar = state.rekaman.filter((r) => r.luarBatas).length;
-        if (nLuar) {
-            catatan.push(`${nLuar} objek berada di luar poligon kecamatan GADM (kemungkinan di pesisir atau koordinat kurang tepat).`);
-        }
     }
 
     /* ---------- 4. Pengelompokan warna & layer ---------- */
     function susunGrup() {
-        state.grupBidang = state.rekaman.some((r) => r.kategori) ? 'kategori' : 'kecamatan';
-        const nama = new Set();
-        if (state.grupBidang === 'kecamatan') {
-            state.batas.map((b) => b.nama).sort((a, b) => a.localeCompare(b, 'id')).forEach((n) => nama.add(n));
-            state.rekaman.forEach((r) => nama.add(r.kecamatan));
-        } else {
-            [...new Set(state.rekaman.map((r) => r.kategori || 'Tanpa kategori'))]
-                .sort((a, b) => a.localeCompare(b, 'id')).forEach((n) => nama.add(n));
-        }
+        const adaKategori = state.rekaman.some((r) => r.kategori);
+        state.grupBidang = adaKategori ? 'kategori' : 'kecamatan';
         let urut = 0;
-        state.grup = [...nama].map((n) => ({
-            nama: n, total: 0, tampil: 0,
-            warna: n === LUAR_BATAS ? cfg.warnaLuar : cfg.warna[urut++ % cfg.warna.length],
-        }));
+        const warnaCadangan = () => cfg.warna[urut++ % cfg.warna.length];
+        const grup = [];
+
+        if (adaKategori) {
+            // Urutan dan simbol mengikuti legenda di config/webgis.php; kategori di luar daftar diberi warna cadangan.
+            const gaya = new Map(cfg.kategori.map((k) => [kunciNama(k.nama), k]));
+            cfg.kategori.forEach((k) => grup.push({ nama: k.nama, warna: k.warna, bentuk: k.bentuk }));
+            state.rekaman.forEach((r) => {
+                if (!r.kategori) return;
+                const k = gaya.get(kunciNama(r.kategori));
+                if (k) { r.kategori = k.nama; return; }
+                if (!grup.some((x) => x.nama === r.kategori)) grup.push({ nama: r.kategori, warna: warnaCadangan(), bentuk: 'lingkaran' });
+            });
+            if (state.rekaman.some((r) => !r.kategori)) grup.push({ ...cfg.kategoriTanpa, tanpa: true });
+        } else {
+            const nama = new Set(state.batas.map((b) => b.nama).sort((a, b) => a.localeCompare(b, 'id')));
+            state.rekaman.forEach((r) => nama.add(r.kecamatan));
+            nama.forEach((n) => grup.push({ nama: n, warna: n === LUAR_BATAS ? cfg.warnaLuar : warnaCadangan(), bentuk: 'lingkaran' }));
+        }
+
+        state.grup = grup.map((g) => ({ ...g, total: 0, tampil: 0 }));
         const peta2 = new Map(state.grup.map((g) => [g.nama, g]));
         state.rekaman.forEach((r) => {
-            r.grup = state.grupBidang === 'kecamatan' ? r.kecamatan : (r.kategori || 'Tanpa kategori');
-            r.warna = peta2.get(r.grup).warna;
+            r.grup = adaKategori ? (r.kategori || cfg.kategoriTanpa.nama) : r.kecamatan;
+            const g = peta2.get(r.grup);
+            r.warna = g.warna;
+            r.bentuk = g.bentuk;
         });
         state.grup.forEach((g) => { g.total = state.rekaman.filter((r) => r.grup === g.nama).length; });
         state.petaGrup = peta2;
     }
 
     function gayaBatas(b, sorot) {
-        const g = state.grupBidang === 'kecamatan' && state.petaGrup && state.petaGrup.get(b.nama);
-        const warna = g ? g.warna : '#0F4C5C';
-        return { pane: 'batas', color: warna, weight: sorot ? 3.5 : 1.6, opacity: sorot ? 1 : 0.8,
-            fillColor: warna, fillOpacity: sorot ? 0.22 : 0.09, dashArray: sorot ? null : '5 4' };
+        const warna = b.warna;
+        return { pane: 'batas', color: warna, weight: sorot ? 3.5 : 1.8, opacity: sorot ? 1 : 0.9,
+            fillColor: warna, fillOpacity: sorot ? 0.34 : 0.2, dashArray: sorot ? null : '5 4' };
     }
 
     function buatLayerBatas() {
@@ -195,7 +211,7 @@ export async function mulaiPeta(cfg) {
     function buatLayerObjek() {
         state.rekaman.forEach((r) => {
             r.layer = L.geoJSON(r.feature, {
-                pointToLayer: (f, ll) => L.marker(ll, { icon: ikonPenanda(r.warna), title: r.nama, riseOnHover: true }),
+                pointToLayer: (f, ll) => L.marker(ll, { icon: ikonPenanda(r), title: r.nama, riseOnHover: true }),
                 style: () => ({ color: r.warna, weight: 3, fillColor: r.warna, fillOpacity: 0.3 }),
             });
             r.layer.bindTooltip(r.nama, { direction: 'top', className: 'tip-objek' });
@@ -211,22 +227,20 @@ export async function mulaiPeta(cfg) {
         state.rekaman.forEach((r) => {
             r.tampil = (!q || normal(r.nama).includes(q))
                 && (!f.kecamatan || r.kecamatan === f.kecamatan)
-                && (!f.kategori || r.kategori === f.kategori)
-                && (!f.tanggal || r.tanggal.kunci === f.tanggal);
+                && (!f.kategori || (f.kategori === '__tanpa__' ? !r.kategori : r.kategori === f.kategori));
             const ada = kelompokObjek.hasLayer(r.layer);
             if (r.tampil && !ada) kelompokObjek.addLayer(r.layer);
             if (!r.tampil && ada) kelompokObjek.removeLayer(r.layer);
         });
 
-        const terlihat = state.rekaman.filter((r) => r.tampil)
-            .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+        const terlihat = state.rekaman.filter((r) => r.tampil).sort(urutan);
         state.grup.forEach((g) => { g.tampil = terlihat.filter((r) => r.grup === g.nama).length; });
 
         if (state.terpilih && !terlihat.some((r) => r.id === state.terpilih)) tutupDetail();
 
         renderDaftar(el.daftar, terlihat, state.terpilih);
         renderLegenda(el.legUl, el.legJudul,
-            state.grupBidang === 'kecamatan' ? 'Penanda menurut kecamatan' : 'Penanda menurut kategori', state.grup);
+            state.grupBidang === 'kecamatan' ? 'Penanda menurut kecamatan' : cfg.kategoriJudul, state.grup);
         el.hasil.textContent = `${terlihat.length} dari ${state.rekaman.length} objek ditampilkan`;
         el.badge.textContent = String(terlihat.length);
         state.batas.forEach((b) => b.layer && b.layer.setStyle(gayaBatas(b, !!f.kecamatan && b.nama === f.kecamatan)));
@@ -242,7 +256,7 @@ export async function mulaiPeta(cfg) {
     function setAktif(r, aktif) {
         if (!r) return;
         r.layer.eachLayer((l) => {
-            if (l.setIcon) { l.setIcon(ikonPenanda(r.warna, aktif)); l.setZIndexOffset(aktif ? 1000 : 0); }
+            if (l.setIcon) { l.setIcon(ikonPenanda(r, aktif)); l.setZIndexOffset(aktif ? 1000 : 0); }
             else if (l.setStyle) l.setStyle({ weight: aktif ? 5 : 3, fillOpacity: aktif ? 0.5 : 0.3 });
         });
     }
@@ -255,7 +269,7 @@ export async function mulaiPeta(cfg) {
         setAktif(r, true);
         renderDetail(el.detail, r, state.kolom);
         document.body.classList.add('detail-terbuka');
-        renderDaftar(el.daftar, state.rekaman.filter((x) => x.tampil).sort((a, b) => a.nama.localeCompare(b.nama, 'id')), id);
+        renderDaftar(el.daftar, state.rekaman.filter((x) => x.tampil).sort(urutan), id);
         if (!dariPeta) document.body.classList.remove('tampil-daftar');
         zoomKe(r);
     }
@@ -310,11 +324,11 @@ export async function mulaiPeta(cfg) {
         el.cari.addEventListener('input', debounce(() => { state.filter.cari = el.cari.value; terapkan({ fit: true }); }));
         el.cari.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
         const ubah = (sel, kunci) => sel.addEventListener('change', () => { state.filter[kunci] = sel.value; terapkan({ fit: true }); });
-        ubah(el.fKec, 'kecamatan'); ubah(el.fKat, 'kategori'); ubah(el.fTgl, 'tanggal');
+        ubah(el.fKec, 'kecamatan'); ubah(el.fKat, 'kategori');
 
         el.reset.addEventListener('click', () => {
-            state.filter = { cari: '', kecamatan: '', kategori: '', tanggal: '' };
-            el.cari.value = ''; el.fKec.value = ''; el.fKat.value = ''; el.fTgl.value = '';
+            state.filter = { cari: '', kecamatan: '', kategori: '' };
+            el.cari.value = ''; el.fKec.value = ''; el.fKat.value = '';
             tutupDetail();
             terapkan();
             tampilanAwal();
@@ -357,15 +371,9 @@ export async function mulaiPeta(cfg) {
             ? kec : [...new Set(state.rekaman.map((r) => r.kecamatan))].sort((a, b) => a.localeCompare(b, 'id'));
         isiPilihan(el.fKec, dariKec.map((n) => ({ nilai: n, label: n })), 'Semua kecamatan');
 
-        const kategori = [...new Set(state.rekaman.map((r) => r.kategori).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'id'));
-        el.blokKat.hidden = !kategori.length;
-        isiPilihan(el.fKat, kategori.map((n) => ({ nilai: n, label: n })), 'Semua kategori');
-
-        const tanggal = new Map();
-        state.rekaman.forEach((r) => { if (r.tanggal.kunci) tanggal.set(r.tanggal.kunci, r.tanggal.label); });
-        const tglUrut = [...tanggal.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-        el.fTgl.closest('label').hidden = !tglUrut.length;
-        isiPilihan(el.fTgl, tglUrut.map(([k, l]) => ({ nilai: k, label: l })), 'Semua tanggal');
+        const katGrup = state.grupBidang === 'kategori' ? state.grup.filter((g) => g.total > 0) : [];
+        el.blokKat.hidden = !katGrup.length;
+        isiPilihan(el.fKat, katGrup.map((g) => ({ nilai: g.tanpa ? '__tanpa__' : g.nama, label: `${g.nama} (${g.total})` })), 'Semua jenis objek');
     } else {
         if (state.batas.length) buatLayerBatas();
         el.daftar.innerHTML = '<li class="kosong-daftar"><p><strong>Belum ada objek untuk ditampilkan.</strong></p>'
@@ -373,6 +381,11 @@ export async function mulaiPeta(cfg) {
         el.hasil.textContent = '0 objek';
         document.querySelectorAll('.filter-baris input, .filter-baris select, #cari').forEach((n) => { n.disabled = true; });
     }
+
+    el.legBlokKec.hidden = !state.batas.length;
+    el.legKec.innerHTML = [...state.batas].sort((a, b) => a.nama.localeCompare(b.nama, 'id')).map((b) => `
+        <li><span class="lg-kotak" style="border-color:${esc(b.warna)};background:${esc(b.warna)}33"></span>
+            <span class="lg-nama">${esc(b.nama)}</span></li>`).join('');
 
     aturKontrol();
     pasangPeristiwa();

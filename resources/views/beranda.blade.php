@@ -37,7 +37,7 @@
         <dl class="fitur">
             <div><dt>Melihat sebaran objek</dt><dd>Semua titik hasil survei tampil di atas batas kecamatan, dengan warna penanda yang dijelaskan pada legenda.</dd></div>
             <div><dt>Membuka informasi objek</dt><dd>Pilih penanda atau item pada daftar untuk melihat nama, alamat, kecamatan, waktu survei, dan koordinat.</dd></div>
-            <div><dt>Mencari dan menyaring</dt><dd>Cari berdasarkan nama, lalu saring menurut kecamatan atau tanggal survei. Peta dan daftar ikut berubah.</dd></div>
+            <div><dt>Mencari dan menyaring</dt><dd>Cari berdasarkan nama, lalu saring menurut jenis objek atau kecamatan. Peta dan daftar ikut berubah.</dd></div>
             <div><dt>Berganti peta dasar</dt><dd>Pilih peta jalan, peta terang, atau citra satelit, dan nyalakan atau matikan lapisan batas wilayah.</dd></div>
         </dl>
     </div>
@@ -48,7 +48,7 @@
         <h2>Cara menggunakan</h2>
         <ol class="langkah">
             <li>Buka halaman <a href="{{ route('peta') }}">Peta</a>. Di ponsel, gunakan tab Peta dan Daftar di bagian bawah.</li>
-            <li>Ketik nama objek pada kotak pencarian, atau pilih kecamatan dan tanggal survei untuk menyaring.</li>
+            <li>Ketik nama objek pada kotak pencarian, atau pilih jenis objek atau kecamatan untuk menyaring.</li>
             <li>Pilih penanda di peta atau satu item di daftar. Kartu informasi akan muncul.</li>
             <li>Tekan Atur ulang untuk kembali menampilkan seluruh objek.</li>
         </ol>

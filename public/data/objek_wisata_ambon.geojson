@@ -7,6 +7,7 @@
       "properties": {
         "No": "1",
         "Nama Tempat": "Benteng Nieuw Victoria",
+        "Kategori": "Monumen",
         "Alamat": "Kawasan Sirimau, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "18/11/2026",
         "Waktu": "15:42:23"
@@ -24,6 +25,7 @@
       "properties": {
         "No": "2",
         "Nama Tempat": "Monumen Gong Perdamaian Dunia (World Peace Gong)",
+        "Kategori": "Monumen",
         "Alamat": "Kawasan Sirimau, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "18/11/2026",
         "Waktu": "12:49:30"
@@ -41,6 +43,7 @@
       "properties": {
         "No": "3",
         "Nama Tempat": "Patung Pattimura",
+        "Kategori": "Monumen",
         "Alamat": "Kawasan Sirimau, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "18/11/2026",
         "Waktu": "12:23:06"
@@ -58,6 +61,7 @@
       "properties": {
         "No": "4",
         "Nama Tempat": "Tugu Doolan",
+        "Kategori": "Monumen",
         "Alamat": "Kawasan Sirimau, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "18/11/2026",
         "Waktu": "12:11:02"
@@ -75,6 +79,7 @@
       "properties": {
         "No": "5",
         "Nama Tempat": "Benteng Medelburg",
+        "Kategori": "Bangunan Bersejarah",
         "Alamat": "Ambon, Maluku, Indonesia",
         "Tanggal": "17/11/2026",
         "Waktu": "13:23:05"
@@ -92,6 +97,7 @@
       "properties": {
         "No": "6",
         "Nama Tempat": "Taman Budaya Provinsi Maluku",
+        "Kategori": "Lainnya (Wisata Budaya & Alam)",
         "Alamat": "Jalan Christina Martha Tiahahu, Kecamatan Sirimau, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "18/11/2026",
         "Waktu": "09:51:00"
@@ -109,6 +115,7 @@
       "properties": {
         "No": "7",
         "Nama Tempat": "Patung Santo Fransiskus Xaverius",
+        "Kategori": "Monumen",
         "Alamat": "Teluk Ambon, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "17/11/2026",
         "Waktu": "14:08:15"
@@ -126,6 +133,7 @@
       "properties": {
         "No": "8",
         "Nama Tempat": "Rumah Baileo (Kakihang) Negeri Laha",
+        "Kategori": "Tempat Adat",
         "Alamat": "Teluk Ambon, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "17/11/2026",
         "Waktu": "18:10:52"
@@ -143,6 +151,7 @@
       "properties": {
         "No": "9",
         "Nama Tempat": "Taman Makam Pahlawan (TMP) Kapahaha",
+        "Kategori": "Situs Sejarah",
         "Alamat": "Jalan Sultan Hasanudin, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "17/11/2026",
         "Waktu": "11:40:16"
@@ -160,6 +169,7 @@
       "properties": {
         "No": "10",
         "Nama Tempat": "Tugu Trikora",
+        "Kategori": "Monumen",
         "Alamat": "Jalan Dokter Soetomo, Ambon, Maluku, Indonesia",
         "Tanggal": "17/11/2026",
         "Waktu": "12:03:12"
@@ -177,6 +187,7 @@
       "properties": {
         "No": "11",
         "Nama Tempat": "Kawasan Museum Siwalima",
+        "Kategori": "Lainnya (Wisata Budaya & Alam)",
         "Alamat": "Kelurahan Nusaniwe, Kecamatan Nusaniwe, Kota Ambon, Maluku",
         "Tanggal": "17/11/2026",
         "Waktu": "12:27:26"
@@ -194,6 +205,7 @@
       "properties": {
         "No": "12",
         "Nama Tempat": "Goa Santa Maria",
+        "Kategori": "Tempat Ibadah",
         "Alamat": "Airlouw, Kecamatan Nusaniwe, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "17/11/2026",
         "Waktu": "13:02:39"
@@ -211,6 +223,7 @@
       "properties": {
         "No": "13",
         "Nama Tempat": "Pintu Kota",
+        "Kategori": "Lainnya (Wisata Budaya & Alam)",
         "Alamat": "Dusun Airlouw, Kecamatan Nusaniwe, Kota Ambon, Maluku, Indonesia",
         "Tanggal": "17/11/2026",
         "Waktu": "13:29:23"
@@ -228,6 +241,7 @@
       "properties": {
         "No": "14",
         "Nama Tempat": "Pura Siwa Stana Giri (Hindu Center Ambon)",
+        "Kategori": null,
         "Alamat": "Jl. Dr. Malioholo, Taman Makmur, Kelurahan Nusaniwe, Kecamatan Nusaniwe, Kota Ambon, Maluku",
         "Tanggal": "17/11/2026",
         "Waktu": "12:29:03"
@@ -245,6 +259,7 @@
       "properties": {
         "No": "15",
         "Nama Tempat": "Monumen Martha Christina Tiahahu",
+        "Kategori": "Monumen",
         "Alamat": "Jalan Christina Martha Tiahahu, Karang Panjang, Kecamatan Sirimau, Kota Ambon, Maluku",
         "Tanggal": "17/11/2026",
         "Waktu": "18:20:46"

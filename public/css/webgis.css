@@ -205,7 +205,6 @@ body.halaman-peta main { height: calc(100vh - var(--bar)); height: calc(100dvh -
 /* ---------- Ponsel dan tablet kecil ---------- */
 @media (max-width: 899px) {
     .hero-isi, .dua-kolom { grid-template-columns: 1fr; }
-    .bar-merek span { max-width: 52vw; }
 
     .peta-halaman { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
     .panel, .peta-area { grid-column: 1; grid-row: 1; }
@@ -242,3 +241,34 @@ body.halaman-peta main { height: calc(100vh - var(--bar)); height: calc(100dvh -
 .detail-latar p { margin: 0 0 0.7em; font-size: 0.93rem; }
 .sumber-daftar { margin: 4px 0 6px; padding-left: 1.1em; font-size: 0.85rem; display: grid; gap: 4px; }
 @media (max-width: 899px) { .detail-foto { height: 120px; } }
+
+.lg-kotak { flex: none; width: 20px; height: 13px; margin: 0 1px; border: 1.6px dashed; border-radius: 2px; }
+#legenda-blok-kec { margin-top: 6px; }
+
+/* ---------- Revisi: judul panjang, simbol kategori, filter, kredit ---------- */
+.bar-merek { flex: 1; }
+.bar-merek span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: clamp(0.74rem, 1.5vw, 1rem); line-height: 1.15; }
+.bar-nav { flex: none; }
+
+.filter-baris { grid-template-columns: 1fr; }
+.filter-baris label:first-child { grid-column: auto; }
+
+.simbol { display: block; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+.simbol-item { flex: none; margin-top: 0; }
+.simbol-kepala { flex: none; margin-top: 0; }
+.lg-simbol { flex: none; display: inline-flex; width: 22px; justify-content: center; }
+.legenda { width: 270px; }
+.penanda svg { transform-origin: 50% 50%; }
+.penanda-isi { position: relative; width: 28px; height: 28px; }
+.no-penanda { position: absolute; left: 21px; top: -7px; font: 700 12px/1 var(--font-isi); color: #111; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 3px #fff; pointer-events: none; }
+
+.kaki h2 { font-size: 1.2rem; color: #fff; margin-bottom: 6px; }
+.anggota { width: 100%; max-width: 640px; margin-top: 14px; border-collapse: collapse; font-size: 0.94rem; }
+.anggota th, .anggota td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.anggota th { color: #fff; font-weight: 600; }
+.anggota td:first-child, .anggota th:first-child { width: 2.5em; }
+.anggota td:last-child { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 899px) {
+    .legenda { width: 245px; }
+}

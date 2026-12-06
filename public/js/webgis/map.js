@@ -1,3 +1,6 @@
+import { svgSimbol } from './simbol.js';
+import { adaIsi, esc } from './utils.js';
+
 /* Pembuatan peta Leaflet: peta dasar, kontrol, dan ikon. Memakai objek global L. */
 
 export function buatPeta(elemen, cfg) {
@@ -57,15 +60,14 @@ export function tombolKontrol({ judul, ikon, aksi }) {
 export const IKON_RUMAH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
 export const IKON_LOKASI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>';
 
-export function ikonPenanda(warna, aktif = false) {
-    const svg = `<svg viewBox="0 0 28 38" width="28" height="38" aria-hidden="true">
-        <path d="M14 1C7 1 1.5 6.4 1.5 13.2 1.5 22.5 14 37 14 37s12.5-14.5 12.5-23.8C26.5 6.4 21 1 14 1z" fill="${warna}" stroke="#fff" stroke-width="2"/>
-        <circle cx="14" cy="13.5" r="4.6" fill="#fff"/></svg>`;
+/** Penanda bersimbol sesuai kategori, dengan nomor objek di sisi kanan atas (seperti pada peta QGIS). */
+export function ikonPenanda(r, aktif = false) {
+    const nomor = adaIsi(r.nomor) ? `<span class="no-penanda">${esc(r.nomor)}</span>` : '';
     return L.divIcon({
         className: 'penanda' + (aktif ? ' penanda-aktif' : ''),
-        html: svg,
-        iconSize: [28, 38],
-        iconAnchor: [14, 37],
-        tooltipAnchor: [0, -32],
+        html: `<div class="penanda-isi">${svgSimbol(r.bentuk, r.warna, 28)}${nomor}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        tooltipAnchor: [0, -14],
     });
 }

@@ -42,6 +42,10 @@ class KonfigurasiPeta
             'bidangBatas' => config('webgis.bidang_batas'),
             'peta'        => config('webgis.peta'),
             'warna'       => config('webgis.warna'),
+            'warnaKecamatan' => config('webgis.warna_kecamatan'),
+            'kategori'    => config('webgis.kategori'),
+            'kategoriJudul' => config('webgis.kategori_judul'),
+            'kategoriTanpa' => config('webgis.kategori_tanpa'),
             'warnaLuar'   => config('webgis.warna_luar_batas'),
         ];
     }
