@@ -72,15 +72,15 @@ export function renderDetail(wadah, r, kolom) {
     if (kolom.deskripsi) baris.push(['Deskripsi', isi(r.deskripsi)]);
 
     let kec = esc(r.kecamatan);
-    if (r.kecamatanTurunan && r.luarBatas) {
-        kec += '<small class="catatan">Koordinat berada di luar poligon kecamatan GADM. Periksa kembali koordinatnya.</small>';
-    } else if (r.kecamatanTurunan) {
-        kec += '<small class="catatan">Ditentukan dari posisi titik pada batas GADM level 3.</small>';
-    }
+    //if (r.kecamatanTurunan && r.luarBatas) {
+    //    kec += '<small class="catatan">Koordinat berada di luar poligon kecamatan GADM. Periksa kembali koordinatnya.</small>';
+    //} else if (r.kecamatanTurunan) {
+    //    kec += '<small class="catatan">Ditentukan dari posisi titik pada batas GADM level 3.</small>';
+    //}
     baris.push(['Kecamatan', kec]);
 
-    if (kolom.tanggal) baris.push(['Tanggal survei', isi(r.tanggal.label)]);
-    if (kolom.waktu) baris.push(['Waktu survei', isi(r.waktu)]);
+    //if (kolom.tanggal) baris.push(['Tanggal survei', isi(r.tanggal.label)]);
+    //if (kolom.waktu) baris.push(['Waktu survei', isi(r.waktu)]);
 
     if (r.koordinat) {
         const [lon, lat] = r.koordinat;
@@ -91,7 +91,7 @@ export function renderDetail(wadah, r, kolom) {
     const t = r.tambahan;
     const aman = (u) => /^https?:\/\//i.test(u);
     const foto = r.fotoUrl
-        ? `<figure class="detail-foto"><img src="${esc(r.fotoUrl)}" alt="Foto ${esc(r.nama)}" loading="lazy">${adaIsi(t && t.kredit_foto) ? `<figcaption>Foto: ${esc(t.kredit_foto)}</figcaption>` : ''}</figure>`
+        ? `<figure class="detail-foto"><img src="${esc(r.fotoUrl)}" alt="Foto ${esc(r.nama)}" loading="lazy">${adaIsi(t && t.kredit_foto) ? `<figcaption>Kredit foto: ${esc(t.kredit_foto)}</figcaption>` : ''}</figure>`
         : '<div class="detail-foto foto-kosong"><span>Foto belum tersedia</span></div>';
     const paragraf = t && adaIsi(t.latar_belakang)
         ? String(t.latar_belakang).split(/\n{2,}/).map((p) => `<p>${esc(p.trim())}</p>`).join('') : '';
@@ -114,7 +114,7 @@ export function renderDetail(wadah, r, kolom) {
             <span class="simbol-kepala">${svgSimbol(r.bentuk, r.warna, 28)}</span>
             <div>
                 <h2 id="detail-judul">${esc(r.nama)}</h2>
-                ${adaIsi(r.nomor) ? `<p class="detail-sub">Objek nomor ${esc(r.nomor)}</p>` : ''}
+                
             </div>
             <button type="button" class="tutup" data-aksi="tutup" aria-label="Tutup informasi objek">&times;</button>
         </header>

@@ -20,7 +20,7 @@ return [
     'kredit' => [
         'kelompok' => 'Kelompok 3 SIG',
         'anggota'  => [
-            ['nama' => 'Abram Yoelando Muskita',    'nim' => '13230940**'],
+            ['nama' => 'Abram Yoelando Muskita',    'nim' => '1323094082'],
             ['nama' => 'Alfian Elly',               'nim' => '1323094057'],
             ['nama' => 'Khayra Arine Septiana Yusuf', 'nim' => '1323094073'],
             ['nama' => 'Steve Imanuel Titihalawa',  'nim' => '1323094076'],
